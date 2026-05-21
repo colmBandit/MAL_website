@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mal Labs — Software Engineering Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')" style="cursor:pointer">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="8" fill="#0f1525"/>
+        <path d="M6 30 L14 10 L20 24 L26 10 L34 30" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <polygon points="20,26 16,33 24,33" fill="#2563ff"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">MAL <span>LABS</span></span>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('services')" id="nav-services">Services</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a onclick="showPage('contact')" class="nav-cta" id="nav-contact">Get in Touch</a></li>
+  </ul>
+
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Available for Projects
+      </div>
+      <h1>
+        We Build<br>
+        <span class="blue">Software</span> That<br>
+        <span class="dim">Actually Ships.</span>
+      </h1>
+      <p class="hero-sub">
+        Mal Labs is a software engineering studio specializing in custom development and web & mobile applications. From concept to production — we make it real.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('contact')">
+          Start a Project
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-ghost" onclick="showPage('services')">Our Services</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">10<span>+</span></div><div class="stat-label">Projects Delivered</div></div>
+        <div><div class="stat-num">3<span>+</span></div><div class="stat-label">Years Experience</div></div>
+        <div><div class="stat-num">100<span>%</span></div><div class="stat-label">Client Satisfaction</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-strip">
+    <div class="tech-strip-label">Technologies We Work With</div>
+    <div class="tech-logos">
+      <span class="tech-pill">React</span><span class="tech-pill">Next.js</span><span class="tech-pill">Node.js</span><span class="tech-pill">TypeScript</span><span class="tech-pill">React Native</span><span class="tech-pill">Flutter</span><span class="tech-pill">Python</span><span class="tech-pill">PostgreSQL</span><span class="tech-pill">AWS</span><span class="tech-pill">Docker</span><span class="tech-pill">Figma</span><span class="tech-pill">GraphQL</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-tag">What We Do</div>
+    <h2>Built for the Way<br>You Work</h2>
+    <p class="section-lead">We specialize in two core areas — and we go deep on both.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Custom Software Development</h3>
+        <p>Bespoke software solutions architected around your specific workflow, data, and scale requirements. No templates, no shortcuts.</p>
+        <div class="service-tags"><span class="tag">Backend Systems</span><span class="tag">APIs</span><span class="tag">Databases</span><span class="tag">Automation</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Web & Mobile Apps</h3>
+        <p>From responsive web applications to polished mobile experiences — built fast, built to last, and designed to delight your users.</p>
+        <div class="service-tags"><span class="tag">React / Next.js</span><span class="tag">iOS & Android</span><span class="tag">PWA</span><span class="tag">UI/UX</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-home">
+    <div class="section-tag">How We Work</div>
+    <h2>Simple Process,<br>Serious Results</h2>
+    <p class="section-lead">We keep it lean and transparent — you'll always know where things stand.</p>
+    <div class="process-steps">
+      <div class="process-step"><div class="step-num">01</div><div class="step-content"><h3>Discovery Call</h3><p>We learn your goals, constraints, and vision. No fluff — just what we need to scope the work accurately.</p></div></div>
+      <div class="process-step"><div class="step-num">02</div><div class="step-content"><h3>Proposal & Planning</h3><p>A detailed roadmap with milestones, timelines, and costs. You approve before we write a single line of code.</p></div></div>
+      <div class="process-step"><div class="step-num">03</div><div class="step-content"><h3>Build & Iterate</h3><p>Regular demos and check-ins keep you in the loop. We adapt quickly when requirements evolve.</p></div></div>
+      <div class="process-step"><div class="step-num">04</div><div class="step-content"><h3>Launch & Support</h3><p>We handle deployment and stick around post-launch to make sure everything runs smoothly.</p></div></div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="section-tag">Ready?</div>
+    <h2>Let's Build Something<br>Worth Building</h2>
+    <p class="section-lead center">Have a project in mind? We'd love to hear about it.</p>
+    <button class="btn-primary" onclick="showPage('contact')">Get in Touch <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+  </section>
+
+  <footer>
+    <div class="footer-logo">MAL <span>LABS</span></div>
+    <p>© 2025 Mal Labs. All rights reserved.</p>
+    <div class="footer-links"><a onclick="showPage('services')">Services</a><a onclick="showPage('about')">About</a><a onclick="showPage('contact')">Contact</a></div>
+  </footer>
+</div>
+
+<div class="page" id="page-services">
+  <section class="top-pad">
+    <div class="section-tag">Services</div>
+    <h2>What We Build</h2>
+    <p class="section-lead">Two focused service lines. Deep expertise. Delivered with care.</p>
+    <div class="services-grid services-wide">
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Custom Software Development</h3>
+        <p>Off-the-shelf solutions rarely fit how you actually operate. We build bespoke software that maps precisely to your processes, integrates with your existing tools, and scales as you grow.</p>
+        <div class="service-tags tags-wrap"><span class="tag">Backend Systems</span><span class="tag">REST & GraphQL APIs</span><span class="tag">Database Design</span><span class="tag">Process Automation</span><span class="tag">Integrations</span><span class="tag">Admin Dashboards</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Web & Mobile Apps</h3>
+        <p>Whether it's a customer-facing web platform or a native mobile app for iOS and Android, we design and develop experiences that are fast, intuitive, and built to your brand.</p>
+        <div class="service-tags tags-wrap"><span class="tag">React / Next.js</span><span class="tag">iOS (Swift)</span><span class="tag">Android (Kotlin)</span><span class="tag">React Native</span><span class="tag">Progressive Web Apps</span><span class="tag">UI/UX Design</span></div>
+      </div>
+    </div>
+    <div class="section-tag">Our Process</div>
+    <h2>How We Get It Done</h2>
+    <p class="section-lead">A clear, transparent workflow from kickoff to launch.</p>
+    <div class="process-steps">
+      <div class="process-step"><div class="step-num">01</div><div class="step-content"><h3>Discovery & Scoping</h3><p>We dig into your requirements — business goals, technical constraints, and user needs. This forms the foundation of an accurate, honest proposal.</p></div></div>
+      <div class="process-step"><div class="step-num">02</div><div class="step-content"><h3>Design & Architecture</h3><p>Before code, we plan. System architecture, wireframes, and a clear technical approach — shared with you for feedback before we build.</p></div></div>
+      <div class="process-step"><div class="step-num">03</div><div class="step-content"><h3>Agile Development</h3><p>We build in short sprints, demo regularly, and stay flexible. You always have visibility into what's being built and when.</p></div></div>
+      <div class="process-step"><div class="step-num">04</div><div class="step-content"><h3>QA & Testing</h3><p>Automated and manual testing across browsers, devices, and edge cases. We don't ship until we're confident it works.</p></div></div>
+      <div class="process-step"><div class="step-num">05</div><div class="step-content"><h3>Deployment & Handoff</h3><p>We handle production deployment, documentation, and knowledge transfer. Ongoing support available post-launch.</p></div></div>
+    </div>
+  </section>
+  <section class="center-band"><h2>Have a project in mind?</h2><p class="section-lead center">Let's figure out if we're the right fit.</p><button class="btn-primary" onclick="showPage('contact')">Start a Conversation <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></section>
+  <footer><div class="footer-logo">MAL <span>LABS</span></div><p>© 2025 Mal Labs. All rights reserved.</p><div class="footer-links"><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('contact')">Contact</a></div></footer>
+</div>
+
+<div class="page" id="page-about">
+  <section class="top-pad">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-tag">About Mal Labs</div>
+        <h2>Engineering<br>You Can Rely On</h2>
+        <p>Mal Labs was built on a simple belief: great software is the product of clear thinking, strong engineering, and genuine care for the end result.</p>
+        <p>We're a tight-knit studio — not a massive agency. That means you work directly with the people building your product. No account managers in the middle, no outsourced deliverables. Just engineers who take ownership.</p>
+        <p>We work with startups building their first product, and established businesses that need a technical partner to take something to the next level.</p>
+        <div class="values-list">
+          <div class="value-item"><div class="value-dot"></div><div><strong>Honest scoping</strong><p>We tell you what's realistic, not what you want to hear. Accurate timelines and budgets from the start.</p></div></div>
+          <div class="value-item"><div class="value-dot"></div><div><strong>Quality over speed</strong><p>We move fast where we can, but never at the cost of code quality or security.</p></div></div>
+          <div class="value-item"><div class="value-dot"></div><div><strong>Ownership mindset</strong><p>Your problem is our problem. We care about outcomes, not just deliverables.</p></div></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-card-stack">
+          <div class="about-big-card">
+            <h3>Core Expertise</h3><p>What we're great at</p>
+            <div class="about-skills">
+              <div class="skill-row"><div class="skill-label"><span>Web Development</span><span>95%</span></div><div class="skill-bar"><div class="skill-fill" style="width: 95%"></div></div></div>
+              <div class="skill-row"><div class="skill-label"><span>Mobile Apps</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width: 88%"></div></div></div>
+              <div class="skill-row"><div class="skill-label"><span>Backend Systems</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" style="width: 92%"></div></div></div>
+              <div class="skill-row"><div class="skill-label"><span>UI/UX Design</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width: 80%"></div></div></div>
+              <div class="skill-row"><div class="skill-label"><span>Cloud & DevOps</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div></div>
+            </div>
+          </div>
+          <div class="about-float-card"><div class="float-icon">🚀</div><div><div class="float-label">Projects Shipped</div><div class="float-sub">10+ across industries</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="tech-strip"><div class="tech-strip-label">Tech Stack</div><div class="tech-logos"><span class="tech-pill">React</span><span class="tech-pill">Next.js</span><span class="tech-pill">Node.js</span><span class="tech-pill">TypeScript</span><span class="tech-pill">React Native</span><span class="tech-pill">Flutter</span><span class="tech-pill">Python</span><span class="tech-pill">PostgreSQL</span><span class="tech-pill">MongoDB</span><span class="tech-pill">AWS</span><span class="tech-pill">GCP</span><span class="tech-pill">Docker</span><span class="tech-pill">Kubernetes</span><span class="tech-pill">Figma</span></div></div>
+  <section class="center-band"><h2>Let's Work Together</h2><p class="section-lead center">Ready to talk about your project? We're listening.</p><button class="btn-primary" onclick="showPage('contact')">Get in Touch <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></section>
+  <footer><div class="footer-logo">MAL <span>LABS</span></div><p>© 2025 Mal Labs. All rights reserved.</p><div class="footer-links"><a onclick="showPage('home')">Home</a><a onclick="showPage('services')">Services</a><a onclick="showPage('contact')">Contact</a></div></footer>
+</div>
+
+<div class="page" id="page-contact">
+  <section class="top-pad">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <div class="section-tag">Contact</div>
+        <h2>Start the<br>Conversation</h2>
+        <p>Tell us about your project and we'll get back to you within one business day. No obligation, no sales pitch — just an honest conversation about what you need.</p>
+        <div class="contact-methods">
+          <div class="contact-method"><div class="contact-method-icon">✉️</div><div><div class="contact-method-label">Email</div><div class="contact-method-value">hello@mallabs.dev</div></div></div>
+          <div class="contact-method"><div class="contact-method-icon">📍</div><div><div class="contact-method-label">Location</div><div class="contact-method-value">Nairobi, Kenya</div></div></div>
+          <div class="contact-method"><div class="contact-method-icon">🕐</div><div><div class="contact-method-label">Response Time</div><div class="contact-method-value">Within 1 business day</div></div></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div id="formBody">
+          <div class="form-row"><div class="form-group"><label>First Name</label><input type="text" placeholder="John" id="fname"></div><div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe" id="lname"></div></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="john@company.com" id="email"></div>
+          <div class="form-group"><label>Project Type</label><select class="select-styled" id="project-type"><option value="">Select a service</option><option>Custom Software Development</option><option>Web Application</option><option>Mobile App</option><option>Both Web & Mobile</option><option>Something Else</option></select></div>
+          <div class="form-group"><label>Tell us about your project</label><textarea placeholder="What are you building? What problem does it solve?" id="message"></textarea></div>
+          <button class="form-submit" onclick="submitForm()">Send Message →</button>
+        </div>
+        <div class="form-success" id="formSuccess"><div class="check">✅</div><h3>Message Received!</h3><p>Thanks for reaching out. We'll be in touch within one business day.</p></div>
+      </div>
+    </div>
+  </section>
+  <footer><div class="footer-logo">MAL <span>LABS</span></div><p>© 2025 Mal Labs. All rights reserved.</p><div class="footer-links"><a onclick="showPage('home')">Home</a><a onclick="showPage('services')">Services</a><a onclick="showPage('about')">About</a></div></footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
