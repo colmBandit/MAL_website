@@ -1,539 +1,399 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Mal-X Technologies — Building Africa's Digital Future</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
 </head>
-
 <body>
 
-  <!-- ░░ GRID OVERLAY ░░ -->
-  <div class="grid-overlay" aria-hidden="true"></div>
+<!-- PARTICLE BG -->
+<canvas id="bg-canvas"></canvas>
 
-  <!-- ░░ NAV ░░ -->
-  <header class="site-header">
-    <!-- LOGO PLACEHOLDER: Replace this div with your <img src="logo.png" /> tag -->
-    <img src="images/text_logo.png" alt="Mal-X Technologies" class="nav-logo" />
+<!-- CURSOR -->
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
 
-    <nav aria-label="Main navigation">
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#stats">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-inner">
+    <div class="ld-logo">MAL-X</div>
+    <div class="ld-sub">TECHNOLOGIES</div>
+    <div class="ld-bar-wrap"><div class="ld-bar" id="ld-bar"></div></div>
+    <div class="ld-pct" id="ld-pct">0%</div>
+  </div>
+</div>
 
-    <div class="tagline-corner">
-      TRACKING INNOVATION.<br />
-      BUILDING <span class="accent">AFRICA'S</span> FUTURE.
+<!-- NAV -->
+<header class="site-header" id="site-header">
+  <!-- LOGO: replace div below with <img src="logo.png" class="nav-logo" alt="Mal-X"/> -->
+  <img src="images/text_logo.png" class="nav-logo" alt="Mal-X"/>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="main-nav">
+    <a href="#services"  class="nav-link">Services</a>
+    <a href="#process"   class="nav-link">Process</a>
+    <a href="#stats"     class="nav-link">About</a>
+    <a href="#contact"   class="nav-link">Contact</a>
+  </nav>
+  <div class="tagline-corner">TRACKING INNOVATION.<br/>BUILDING <span class="accent">AFRICA'S</span> FUTURE.</div>
+</header>
+
+<!-- MOBILE NAV DRAWER -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#services"  class="mnav-link">Services</a>
+  <a href="#process"   class="mnav-link">Process</a>
+  <a href="#stats"     class="mnav-link">About</a>
+  <a href="#contact"   class="mnav-link">Contact</a>
+</div>
+<div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-badge reveal-up">EST. 2022 &nbsp;·&nbsp; NAIROBI, KENYA</div>
+    <h1 class="hero-heading">
+      <span class="wr" data-delay="0">WE BUILD</span><br/>
+      <span class="wr accent" data-delay="1">SOFTWARE.</span><br/>
+      <span class="wr" data-delay="2">WE BUILD</span><br/>
+      <span class="wr accent" data-delay="3">PROGRESS.</span>
+    </h1>
+    <p class="hero-sub reveal-up" data-delay="0.7">From idea to impact — we design and develop powerful <span class="accent">web</span> and <span class="accent">mobile</span> applications that solve real problems and drive meaningful change across Africa and beyond.</p>
+    <div class="hero-cta reveal-up" data-delay="0.9">
+      <a href="#contact" class="btn-primary mag"><span>Start a Project</span><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+      <a href="#services" class="btn-ghost mag">View Services</a>
     </div>
-  </header>
-
-  <!-- ░░ HERO ░░ -->
-  <section class="hero">
-    <div class="hero-left">
-      <div class="hero-badge">EST. 2026 &nbsp;·&nbsp; NAIROBI, KENYA</div>
-      <h1 class="hero-heading">
-        WE BUILD<br />
-        <span class="accent">SOFTWARE.</span><br />
-        WE BUILD<br />
-        <span class="accent">PROGRESS.</span>
-      </h1>
-      <p class="hero-sub">
-        From idea to impact, we design and develop powerful
-        <span class="accent">web</span> and <span class="accent">mobile</span>
-        applications that solve real problems and drive meaningful change across Africa and beyond.
-      </p>
-      <div class="hero-cta">
-        <a href="#contact" class="btn-primary">Start a Project</a>
-        <a href="#services" class="btn-ghost">View Services</a>
-      </div>
-      <div class="hero-trust">
-        <div class="trust-item">
-          <span class="trust-num">100+</span>
-          <span class="trust-label">Projects</span>
-        </div>
-        <div class="trust-divider"></div>
-        <div class="trust-item">
-          <span class="trust-num">50+</span>
-          <span class="trust-label">Clients</span>
-        </div>
-        <div class="trust-divider"></div>
-        <div class="trust-item">
-          <span class="trust-num">100%</span>
-          <span class="trust-label">Ownership</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-right" aria-hidden="true">
-      <div class="code-window">
-        <div class="code-window-bar">
-          <span class="dot dot-red"></span>
-          <span class="dot dot-yellow"></span>
-          <span class="dot dot-green"></span>
-          <span class="code-window-title">malx.build</span>
-        </div>
-        <div class="code-lines">
-          <div class="code-line"><span class="cl-comment">// Mal-X Technologies</span></div>
-          <div class="code-line"><span class="cl-blue">const</span> <span class="cl-white">solution</span> <span class="cl-op">=</span> <span class="cl-blue">await</span> <span class="cl-white">malx</span><span class="cl-op">.</span><span class="cl-yellow">build</span><span class="cl-op">(</span><span class="cl-white">yourIdea</span><span class="cl-op">);</span></div>
-          <div class="code-line">&nbsp;</div>
-          <div class="code-line"><span class="cl-blue">function</span> <span class="cl-yellow">createImpact</span><span class="cl-op">() {</span></div>
-          <div class="code-line cl-i1"><span class="cl-blue">return</span> <span class="cl-op">{</span></div>
-          <div class="code-line cl-i2"><span class="cl-white">design</span><span class="cl-op">:</span> <span class="cl-str">'pixel-perfect'</span><span class="cl-op">,</span></div>
-          <div class="code-line cl-i2"><span class="cl-white">speed</span><span class="cl-op">:</span>  <span class="cl-str">'blazing-fast'</span><span class="cl-op">,</span></div>
-          <div class="code-line cl-i2"><span class="cl-white">reach</span><span class="cl-op">:</span>  <span class="cl-str">'Africa &amp; beyond'</span><span class="cl-op">,</span></div>
-          <div class="code-line cl-i2"><span class="cl-white">impact</span><span class="cl-op">:</span> <span class="cl-num">true</span></div>
-          <div class="code-line cl-i1"><span class="cl-op">};</span></div>
-          <div class="code-line"><span class="cl-op">}</span></div>
-          <div class="code-line">&nbsp;</div>
-          <div class="code-line"><span class="cl-comment">// We don't just write code.</span></div>
-          <div class="code-line"><span class="cl-comment">// We build solutions that matter.</span></div>
-        </div>
-      </div>
-
-      <!-- Vertical mantra — stacked spans, no writing-mode -->
-      <div class="build-mantra" aria-hidden="true">
-        <span>BUILD</span>
-        <span>CODE</span>
-        <span>IMPACT</span>
-        <span>REPEAT</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ░░ MARQUEE TICKER ░░ -->
-  <div class="ticker-wrap" aria-hidden="true">
-    <div class="ticker-track">
-      <span>WEB DEVELOPMENT</span><span class="ticker-dot">◆</span>
-      <span>MOBILE APPS</span><span class="ticker-dot">◆</span>
-      <span>UI/UX DESIGN</span><span class="ticker-dot">◆</span>
-      <span>SIMPLE WEBSITES</span><span class="ticker-dot">◆</span>
-      <span>MAINTENANCE &amp; SUPPORT</span><span class="ticker-dot">◆</span>
-      <span>SOFTWARE CONSULTING</span><span class="ticker-dot">◆</span>
-      <span>DIGITAL TRANSFORMATION</span><span class="ticker-dot">◆</span>
-      <span>WEB DEVELOPMENT</span><span class="ticker-dot">◆</span>
-      <span>MOBILE APPS</span><span class="ticker-dot">◆</span>
-      <span>UI/UX DESIGN</span><span class="ticker-dot">◆</span>
-      <span>SIMPLE WEBSITES</span><span class="ticker-dot">◆</span>
-      <span>MAINTENANCE &amp; SUPPORT</span><span class="ticker-dot">◆</span>
-      <span>SOFTWARE CONSULTING</span><span class="ticker-dot">◆</span>
-      <span>DIGITAL TRANSFORMATION</span><span class="ticker-dot">◆</span>
+    <div class="hero-trust reveal-up" data-delay="1.1">
+      <div class="ti"><span class="counter" data-target="100" data-suffix="+">0</span><span>Projects</span></div>
+      <div class="tsep"></div>
+      <div class="ti"><span class="counter" data-target="50" data-suffix="+">0</span><span>Clients</span></div>
+      <div class="tsep"></div>
+      <div class="ti"><span class="counter" data-target="100" data-suffix="%">0</span><span>Quality</span></div>
     </div>
   </div>
 
-  <!-- ░░ SERVICES ░░ -->
-  <section id="services" class="services-section">
-    <div class="section-header">
-      <div class="section-label">WHAT WE DO</div>
-      <h2 class="section-title">End-to-End Digital Solutions</h2>
-      <p class="section-desc">Whether you're a startup launching your first product or an enterprise scaling operations, we deliver technology that works — on time, on budget, and beyond expectations.</p>
+  <div class="hero-right" id="hero-right">
+    <div class="orb o1"></div><div class="orb o2"></div>
+
+    <!-- Browser mockup -->
+    <div class="browser scene-el" id="browser">
+      <div class="brow-bar">
+        <span class="dot dr"></span><span class="dot dy"></span><span class="dot dg"></span>
+        <div class="brow-url"><svg viewBox="0 0 12 12" fill="none" style="width:9px"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1"/><path d="M6 1c-1.5 2-2 3-2 5s.5 3.5 2 5M6 1c1.5 2 2 3 2 5s-.5 3.5-2 5M1 6h10" stroke="currentColor" stroke-width="1"/></svg>malx-client.vercel.app</div>
+      </div>
+      <div class="brow-screen">
+        <div class="bs-nav"><div class="bsn-logo"></div><div class="bsn-links"><div></div><div></div><div class="bsn-cta"></div></div></div>
+        <div class="bs-hero">
+          <div class="bsh-left">
+            <div class="bsh-line big"></div><div class="bsh-line med"></div><div class="bsh-line sm"></div>
+            <div class="bsh-btns"><div class="bsh-btn-bl"></div><div class="bsh-btn-gh"></div></div>
+          </div>
+          <div class="bsh-globe">
+            <svg viewBox="0 0 110 90" fill="none">
+              <circle cx="55" cy="45" r="34" stroke="rgba(21,101,255,0.2)" stroke-width="1.5"/>
+              <ellipse cx="55" cy="45" rx="17" ry="34" stroke="rgba(21,101,255,0.12)" stroke-width="1"/>
+              <path d="M21 45h68" stroke="rgba(21,101,255,0.12)" stroke-width="1"/>
+              <path d="M25 30h60M25 60h60" stroke="rgba(21,101,255,0.08)" stroke-width="1"/>
+              <ellipse cx="55" cy="45" rx="46" ry="11" stroke="rgba(21,101,255,0.1)" stroke-width="1" stroke-dasharray="3 2"/>
+              <circle r="4" fill="#1565ff" opacity="0.9"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#op"/></animateMotion></circle>
+              <defs><path id="op" d="M101,45 a46,11 0 1,1 -92,0 a46,11 0 1,1 92,0"/></defs>
+              <circle cx="55" cy="11" r="2.5" fill="#1565ff" opacity="0.7"/>
+              <circle cx="55" cy="79" r="2.5" fill="#4d8aff" opacity="0.5"/>
+              <circle cx="89" cy="45" r="2" fill="#1565ff" opacity="0.6"/>
+            </svg>
+          </div>
+        </div>
+        <div class="bs-stats">
+          <div class="bss"><div class="bss-n" style="color:#1565ff">100+</div><div class="bss-l">Projects</div><div class="bss-bw"><div class="bss-b" style="--w:82%;--c:#1565ff;--d:0s"></div></div></div>
+          <div class="bss"><div class="bss-n" style="color:#4d8aff">50+</div><div class="bss-l">Clients</div><div class="bss-bw"><div class="bss-b" style="--w:60%;--c:#4d8aff;--d:0.3s"></div></div></div>
+          <div class="bss"><div class="bss-n" style="color:#7eb3ff">100%</div><div class="bss-l">Quality</div><div class="bss-bw"><div class="bss-b" style="--w:100%;--c:#7eb3ff;--d:0.6s"></div></div></div>
+        </div>
+        <div class="bs-code"><span class="cc">// shipping</span> <span class="cb">const</span> <span class="cw"> result</span> <span class="co">=</span> <span class="cb"> await</span> <span class="cy"> deploy</span><span class="co">();</span><span class="cblink"></span></div>
+      </div>
     </div>
 
-    <div class="services-grid">
-
-      <!-- Web Dev -->
-      <div class="service-card">
-        <div class="service-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="4" y="8" width="40" height="32" rx="3" stroke="currentColor" stroke-width="2.5"/>
-            <path d="M4 16h40" stroke="currentColor" stroke-width="2.5"/>
-            <circle cx="10" cy="12" r="1.5" fill="currentColor"/>
-            <circle cx="15" cy="12" r="1.5" fill="currentColor"/>
-            <circle cx="20" cy="12" r="1.5" fill="currentColor"/>
-            <path d="M16 26l-5 3 5 3M32 26l5 3-5 3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M26 22l-4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Phone -->
+    <div class="phone scene-el" id="phone">
+      <div class="ph-notch"></div>
+      <div class="ph-screen">
+        <div class="ph-status"><span>9:41</span><span>▪▪▪</span></div>
+        <div class="ph-app">
+          <svg viewBox="0 0 90 55" fill="none" style="width:100%">
+            <rect width="90" height="55" fill="rgba(21,101,255,0.06)"/>
+            <circle cx="45" cy="27" r="16" stroke="rgba(21,101,255,0.25)" stroke-width="1.5"/>
+            <circle cx="45" cy="27" r="16" stroke="#1565ff" stroke-width="1.5" stroke-dasharray="100" stroke-dashoffset="25" transform="rotate(-90 45 27)" style="animation:rspin 5s linear infinite"/>
+            <text x="45" y="31" text-anchor="middle" font-size="7" fill="white" font-family="sans-serif" font-weight="bold">MAL-X</text>
           </svg>
         </div>
-        <h3>Web Development</h3>
-        <p>Fast, secure and responsive web applications built with modern frameworks. From complex SaaS platforms to e-commerce stores — if it lives on the web, we build it right.</p>
-        <ul class="service-tags">
-          <li>React / Next.js</li><li>Node.js</li><li>APIs &amp; Databases</li>
-        </ul>
-      </div>
-
-      <!-- Simple Websites -->
-      <div class="service-card">
-        <div class="service-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="36" height="36" rx="4" stroke="currentColor" stroke-width="2.5"/>
-            <path d="M6 18h36" stroke="currentColor" stroke-width="2.5"/>
-            <rect x="12" y="24" width="10" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
-            <path d="M28 26h8M28 30h6M28 34h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <h3>Simple Websites</h3>
-        <p>Clean, professional websites for businesses that need a strong online presence without complexity. Delivered fast and built to impress — perfect for SMEs, freelancers and local businesses.</p>
-        <ul class="service-tags">
-          <li>Portfolio Sites</li><li>Business Pages</li><li>Landing Pages</li>
-        </ul>
-      </div>
-
-      <!-- Mobile -->
-      <div class="service-card">
-        <div class="service-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="13" y="3" width="22" height="42" rx="4" stroke="currentColor" stroke-width="2.5"/>
-            <path d="M13 10h22M13 38h22" stroke="currentColor" stroke-width="2"/>
-            <circle cx="24" cy="42" r="0" fill="none"/>
-            <circle cx="24" cy="41" r="1.5" fill="currentColor"/>
-            <path d="M20 6.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <rect x="18" y="16" width="12" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M21 20h6M21 23h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <h3>Mobile Development</h3>
-        <p>Scalable and user-friendly mobile apps for Android and iOS. We build cross-platform applications that feel native, load fast and work seamlessly even on low-bandwidth connections.</p>
-        <ul class="service-tags">
-          <li>React Native</li><li>Android &amp; iOS</li><li>Offline-First</li>
-        </ul>
-      </div>
-
-      <!-- UI/UX — improved icon: wireframe with cursor + layers -->
-      <div class="service-card">
-        <div class="service-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Canvas / artboard -->
-            <rect x="4" y="6" width="28" height="22" rx="2" stroke="currentColor" stroke-width="2.5"/>
-            <!-- Wireframe elements inside -->
-            <rect x="8" y="10" width="8" height="6" rx="1" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M18 11h10M18 14h7M18 17h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M8 20h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <!-- Cursor arrow -->
-            <path d="M28 28l-4 12 3-2 2 4 2-1-2-4 3-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/>
-            <!-- Colour dots / palette -->
-            <circle cx="38" cy="10" r="3.5" stroke="currentColor" stroke-width="2"/>
-            <circle cx="38" cy="20" r="3.5" stroke="currentColor" stroke-width="2"/>
-            <circle cx="38" cy="30" r="3.5" fill="currentColor" opacity="0.4"/>
-          </svg>
-        </div>
-        <h3>UI/UX Design</h3>
-        <p>Interfaces that don't just look beautiful — they convert. We research, wireframe, prototype and test every design so your users find exactly what they need, effortlessly.</p>
-        <ul class="service-tags">
-          <li>Figma Prototypes</li><li>User Research</li><li>Design Systems</li>
-        </ul>
-      </div>
-
-      <!-- Maintenance — improved icon: shield with wrench + pulse -->
-      <div class="service-card">
-        <div class="service-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Shield -->
-            <path d="M24 4L8 10v12c0 10 7 18 16 22 9-4 16-12 16-22V10z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-            <!-- Wrench inside -->
-            <path d="M20 28a5 5 0 006-6 5 5 0 00-2-1l-3 3-2-2 3-3a5 5 0 00-1-2 5 5 0 00-6 6l-4 4a2 2 0 000 3 2 2 0 003 0z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Pulse / heartbeat line -->
-            <path d="M10 38h4l2-4 3 8 2-5 2 3 2-2h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <h3>Maintenance &amp; Support</h3>
-        <p>Your product launched — now let's keep it running flawlessly. We offer ongoing monitoring, security patches, performance tuning and feature updates so you can focus on growing your business.</p>
-        <ul class="service-tags">
-          <li>24/7 Monitoring</li><li>Security Patches</li><li>Feature Updates</li>
-        </ul>
-      </div>
-
-      <!-- Consulting -->
-      <div class="service-card">
-        <div class="service-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="24" cy="14" r="8" stroke="currentColor" stroke-width="2.5"/>
-            <path d="M8 40c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M30 28l8-4M38 24l2 6-6-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <h3>Tech Consulting</h3>
-        <p>Not sure which technology stack is right for you? We help founders and decision-makers map out smart digital strategies, choose the right tools and avoid costly mistakes before writing a single line of code.</p>
-        <ul class="service-tags">
-          <li>Tech Strategy</li><li>Stack Selection</li><li>MVP Planning</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ░░ PROCESS ░░ -->
-  <section id="process" class="process-section">
-    <div class="section-header">
-      <div class="section-label">HOW WE WORK</div>
-      <h2 class="section-title">A Process Built for Results</h2>
-      <p class="section-desc">Transparency and collaboration at every step. No surprises — just clean execution from brief to launch.</p>
-    </div>
-
-    <div class="process-steps">
-      <div class="process-step">
-        <div class="step-number">01</div>
-        <div class="step-content">
-          <h4>Discovery &amp; Brief</h4>
-          <p>We listen first. Understanding your business, your users and your goals before we open a code editor. This saves weeks later.</p>
-        </div>
-      </div>
-      <div class="process-connector" aria-hidden="true"></div>
-      <div class="process-step">
-        <div class="step-number">02</div>
-        <div class="step-content">
-          <h4>Design &amp; Prototype</h4>
-          <p>Wireframes and interactive prototypes in Figma. You see and approve every screen before development begins.</p>
-        </div>
-      </div>
-      <div class="process-connector" aria-hidden="true"></div>
-      <div class="process-step">
-        <div class="step-number">03</div>
-        <div class="step-content">
-          <h4>Build &amp; Test</h4>
-          <p>Clean, well-documented code. Regular progress updates and staging previews so you're never in the dark.</p>
-        </div>
-      </div>
-      <div class="process-connector" aria-hidden="true"></div>
-      <div class="process-step">
-        <div class="step-number">04</div>
-        <div class="step-content">
-          <h4>Launch &amp; Support</h4>
-          <p>We deploy, monitor and hand you full ownership of your product — with documentation and ongoing support ready to go.</p>
+        <div class="ph-list">
+          <div class="phi"><div class="phi-ic" style="background:rgba(21,101,255,.2)"></div><div class="phi-ll"><div style="width:70%"></div><div style="width:45%"></div></div></div>
+          <div class="phi"><div class="phi-ic" style="background:rgba(77,138,255,.15)"></div><div class="phi-ll"><div style="width:85%"></div><div style="width:55%"></div></div></div>
+          <div class="phi"><div class="phi-ic" style="background:rgba(21,101,255,.1)"></div><div class="phi-ll"><div style="width:60%"></div><div style="width:40%"></div></div></div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- ░░ STATS / AFRICA SECTION ░░ -->
-  <section id="stats" class="stats-section">
+    <!-- Floating cards -->
+    <div class="hfc hfc-deploy scene-el">
+      <div class="hfc-top"><span class="live-dot"></span> LIVE DEPLOY</div>
+      <div class="dpw"><div class="dpb" id="dpb"></div></div>
+      <div class="dps"><span class="ds done" id="ds1">✓ Build</span><span class="ds act" id="ds2">⟳ Test</span><span class="ds" id="ds3">◌ Ship</span></div>
+    </div>
+
+    <div class="hfc hfc-rating scene-el">
+      <div class="stars">★★★★★</div>
+      <div class="rq">"Delivered beyond expectations."</div>
+      <div class="rb">— Nairobi Startup</div>
+    </div>
+
+    <div class="hfc hfc-notif scene-el" id="hfc-notif">
+      <span class="ni" id="ni">🚀</span>
+      <div><div class="nt" id="nt">New Project Started</div><div class="ns" id="ns">E-commerce · React · Node</div></div>
+    </div>
+
+    <div class="hfc hfc-stack scene-el">
+      <div class="stk-t">Tech Stack</div>
+      <div class="stk-pills"><span>React</span><span>Node.js</span><span>Flutter</span><span>Figma</span><span>Next.js</span><span>AWS</span></div>
+    </div>
+
+    <div class="ftag f1">⚡ Fast</div>
+    <div class="ftag f2">🔒 Secure</div>
+    <div class="ftag f3">📱 Mobile-First</div>
+    <div class="ftag f4">🌍 Africa</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span>WEB DEVELOPMENT</span><span class="tdot">◆</span><span>MOBILE APPS</span><span class="tdot">◆</span><span>UI/UX DESIGN</span><span class="tdot">◆</span><span>SIMPLE WEBSITES</span><span class="tdot">◆</span><span>MAINTENANCE</span><span class="tdot">◆</span><span>TECH CONSULTING</span><span class="tdot">◆</span><span>DIGITAL TRANSFORMATION</span><span class="tdot">◆</span><span>WEB DEVELOPMENT</span><span class="tdot">◆</span><span>MOBILE APPS</span><span class="tdot">◆</span><span>UI/UX DESIGN</span><span class="tdot">◆</span><span>SIMPLE WEBSITES</span><span class="tdot">◆</span><span>MAINTENANCE</span><span class="tdot">◆</span><span>TECH CONSULTING</span><span class="tdot">◆</span><span>DIGITAL TRANSFORMATION</span><span class="tdot">◆</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="services-section">
+  <div class="section-header reveal-up">
+    <div class="sl">WHAT WE DO</div>
+    <h2 class="st">End-to-End Digital Solutions</h2>
+    <p class="sd">Whether you're a startup or an enterprise, we deliver technology that works — on time, on budget, and beyond expectations.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card card-3d si" data-si="0">
+      <div class="svc-glow"></div>
+      <div class="svc-num">01</div>
+      <div class="svc-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="4" y="8" width="40" height="32" rx="3" stroke="currentColor" stroke-width="2.5"/><path d="M4 16h40" stroke="currentColor" stroke-width="2.5"/><circle cx="10" cy="12" r="1.5" fill="currentColor"/><circle cx="15" cy="12" r="1.5" fill="currentColor"/><circle cx="20" cy="12" r="1.5" fill="currentColor"/><path d="M16 26l-5 3 5 3M32 26l5 3-5 3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 22l-4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+      <h3>Web Development</h3>
+      <p>Fast, secure and responsive web applications. From SaaS platforms to e-commerce — if it lives on the web, we build it right.</p>
+      <ul class="stags"><li>React / Next.js</li><li>Node.js</li><li>APIs</li></ul>
+      <div class="svc-arr">→</div>
+    </div>
+    <div class="svc-card card-3d si" data-si="1">
+      <div class="svc-glow"></div>
+      <div class="svc-num">02</div>
+      <div class="svc-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="4" stroke="currentColor" stroke-width="2.5"/><path d="M6 18h36" stroke="currentColor" stroke-width="2.5"/><rect x="12" y="24" width="10" height="12" rx="2" stroke="currentColor" stroke-width="2"/><path d="M28 26h8M28 30h6M28 34h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <h3>Simple Websites</h3>
+      <p>Clean, professional websites for businesses that need a strong online presence without complexity. Delivered fast, built to impress.</p>
+      <ul class="stags"><li>Portfolio</li><li>Business</li><li>Landing Pages</li></ul>
+      <div class="svc-arr">→</div>
+    </div>
+    <div class="svc-card card-3d si" data-si="2">
+      <div class="svc-glow"></div>
+      <div class="svc-num">03</div>
+      <div class="svc-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="13" y="3" width="22" height="42" rx="4" stroke="currentColor" stroke-width="2.5"/><path d="M13 10h22M13 38h22" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="41" r="1.5" fill="currentColor"/><path d="M20 6.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="18" y="16" width="12" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/></svg></div>
+      <h3>Mobile Development</h3>
+      <p>Cross-platform apps for Android and iOS. Native feel, blazing speed and works even on low-bandwidth connections.</p>
+      <ul class="stags"><li>React Native</li><li>Android & iOS</li><li>Offline-First</li></ul>
+      <div class="svc-arr">→</div>
+    </div>
+    <div class="svc-card card-3d si" data-si="3">
+      <div class="svc-glow"></div>
+      <div class="svc-num">04</div>
+      <div class="svc-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="4" y="6" width="28" height="22" rx="2" stroke="currentColor" stroke-width="2.5"/><rect x="8" y="10" width="8" height="6" rx="1" stroke="currentColor" stroke-width="1.8"/><path d="M18 11h10M18 14h7M18 17h9M8 20h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M28 28l-4 12 3-2 2 4 2-1-2-4 3-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="10" r="3.5" stroke="currentColor" stroke-width="2"/><circle cx="38" cy="20" r="3.5" stroke="currentColor" stroke-width="2"/></svg></div>
+      <h3>UI/UX Design</h3>
+      <p>Interfaces that convert. We research, wireframe, prototype and test every screen so users find what they need, effortlessly.</p>
+      <ul class="stags"><li>Figma</li><li>User Research</li><li>Design Systems</li></ul>
+      <div class="svc-arr">→</div>
+    </div>
+    <div class="svc-card card-3d si" data-si="4">
+      <div class="svc-glow"></div>
+      <div class="svc-num">05</div>
+      <div class="svc-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4L8 10v12c0 10 7 18 16 22 9-4 16-12 16-22V10z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 28a5 5 0 006-6l-3 3-2-2 3-3a5 5 0 00-6 6l-4 4a2 2 0 003 3z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 38h4l2-4 3 8 2-5 2 3 2-2h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Maintenance & Support</h3>
+      <p>Keep your product running flawlessly. Monitoring, patches, performance tuning and feature updates so you can focus on growth.</p>
+      <ul class="stags"><li>24/7 Monitor</li><li>Security</li><li>Updates</li></ul>
+      <div class="svc-arr">→</div>
+    </div>
+    <div class="svc-card card-3d si" data-si="5">
+      <div class="svc-glow"></div>
+      <div class="svc-num">06</div>
+      <div class="svc-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="14" r="8" stroke="currentColor" stroke-width="2.5"/><path d="M8 40c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M30 28l8-4M38 24l2 6-6-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Tech Consulting</h3>
+      <p>Not sure which stack to pick? We help founders map smart digital strategies, avoid costly mistakes and plan winning MVPs.</p>
+      <ul class="stags"><li>Strategy</li><li>Stack Selection</li><li>MVP Planning</li></ul>
+      <div class="svc-arr">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process-section">
+  <canvas class="proc-canvas" id="proc-canvas"></canvas>
+  <div class="section-header reveal-up">
+    <div class="sl">HOW WE WORK</div>
+    <h2 class="st">A Process Built for Results</h2>
+    <p class="sd">Transparency and collaboration at every step. No surprises — just clean execution from brief to launch.</p>
+  </div>
+  <div class="proc-steps">
+    <div class="proc-step reveal-up" data-delay="0.1">
+      <div class="ps-num">01</div>
+      <div class="ps-icon">
+        <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M12 20h16M20 12v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <h4>Discovery & Brief</h4>
+      <p>We listen first. Understanding your business, users and goals before writing a single line of code.</p>
+    </div>
+    <div class="proc-arr reveal-up" data-delay="0.2">→</div>
+    <div class="proc-step reveal-up" data-delay="0.3">
+      <div class="ps-num">02</div>
+      <div class="ps-icon">
+        <svg viewBox="0 0 40 40" fill="none"><rect x="4" y="4" width="32" height="28" rx="3" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M23 10h8M23 14h6M9 22h22M9 26h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 36l-4 0M26 36l4 0M20 32v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <h4>Design & Prototype</h4>
+      <p>Wireframes and interactive Figma prototypes. You approve every screen before dev begins.</p>
+    </div>
+    <div class="proc-arr reveal-up" data-delay="0.4">→</div>
+    <div class="proc-step reveal-up" data-delay="0.5">
+      <div class="ps-num">03</div>
+      <div class="ps-icon">
+        <svg viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="24" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M4 14h32" stroke="currentColor" stroke-width="1.5"/><path d="M14 20l-3 3 3 3M26 20l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 18l-4 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <h4>Build & Test</h4>
+      <p>Clean, documented code with regular staging previews. You're never in the dark.</p>
+    </div>
+    <div class="proc-arr reveal-up" data-delay="0.6">→</div>
+    <div class="proc-step reveal-up" data-delay="0.7">
+      <div class="ps-num">04</div>
+      <div class="ps-icon">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M20 4l4 8h8l-6 6 2 8-8-4-8 4 2-8-6-6h8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 32l-4 4M28 32l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <h4>Launch & Support</h4>
+      <p>We deploy, monitor and hand you full ownership — docs, credentials and ongoing support ready.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats" class="stats-wrapper">
+  <section class="stats-section reveal-scale">
     <div class="stats-left">
-      <svg class="africa-svg" viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg class="africa-svg" viewBox="0 0 200 260" fill="none">
         <path d="M90 10 C70 12 55 20 50 35 C44 52 48 68 42 82 C36 96 20 104 18 120 C16 138 28 152 32 168 C36 186 30 200 38 214 C46 228 62 236 76 244 C88 252 100 258 110 252 C122 246 126 232 136 222 C148 210 162 204 168 190 C176 172 166 154 162 136 C158 120 164 104 158 88 C152 72 138 62 134 48 C130 34 138 18 128 10 C120 4 100 8 90 10Z" stroke="#1565ff" stroke-width="2" fill="rgba(21,101,255,0.08)" stroke-dasharray="4 3"/>
-        <circle cx="80" cy="140" r="3" fill="#1565ff" opacity="0.8"/>
-        <circle cx="110" cy="120" r="2" fill="#1565ff" opacity="0.6"/>
-        <circle cx="95" cy="160" r="2" fill="#1565ff" opacity="0.5"/>
-        <circle cx="70" cy="100" r="2" fill="#1565ff" opacity="0.5"/>
-        <circle cx="130" cy="150" r="2" fill="#1565ff" opacity="0.4"/>
-        <circle cx="115" cy="170" r="2" fill="#1565ff" opacity="0.4"/>
-        <line x1="80" y1="140" x2="110" y2="120" stroke="#1565ff" stroke-width="1" opacity="0.4"/>
-        <line x1="80" y1="140" x2="95" y2="160" stroke="#1565ff" stroke-width="1" opacity="0.3"/>
-        <line x1="110" y1="120" x2="130" y2="150" stroke="#1565ff" stroke-width="1" opacity="0.3"/>
-        <line x1="70" y1="100" x2="80" y2="140" stroke="#1565ff" stroke-width="1" opacity="0.3"/>
-        <line x1="95" y1="160" x2="115" y2="170" stroke="#1565ff" stroke-width="1" opacity="0.3"/>
+        <circle class="adot" cx="80" cy="140" r="3" fill="#1565ff"/>
+        <circle class="adot" cx="110" cy="120" r="2" fill="#1565ff" style="animation-delay:.4s"/>
+        <circle class="adot" cx="95"  cy="160" r="2" fill="#1565ff" style="animation-delay:.8s"/>
+        <circle class="adot" cx="70"  cy="100" r="2" fill="#1565ff" style="animation-delay:1.2s"/>
+        <circle class="adot" cx="130" cy="150" r="2" fill="#1565ff" style="animation-delay:1.6s"/>
+        <line x1="80" y1="140" x2="110" y2="120" stroke="#1565ff" stroke-width="1" opacity=".35"/>
+        <line x1="80" y1="140" x2="95"  y2="160" stroke="#1565ff" stroke-width="1" opacity=".25"/>
+        <line x1="110" y1="120" x2="130" y2="150" stroke="#1565ff" stroke-width="1" opacity=".25"/>
+        <line x1="70" y1="100" x2="80" y2="140" stroke="#1565ff" stroke-width="1" opacity=".25"/>
       </svg>
-      <div class="stats-title">
-        SOFTWARE BUILT<br/>FOR <span class="accent">AFRICA.</span><br/>BUILT FOR THE <span class="accent-white">WORLD.</span>
-      </div>
+      <div class="stats-title">SOFTWARE BUILT<br/>FOR <span class="accent">AFRICA.</span><br/>BUILT FOR THE <span style="color:#fff">WORLD.</span></div>
     </div>
-
     <div class="stats-numbers">
-      <div class="stat-item">
-        <span class="stat-num">100+</span>
-        <span class="stat-label">Projects Delivered</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">50+</span>
-        <span class="stat-label">Happy Clients Across Africa</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">100%</span>
-        <span class="stat-label">Commitment to Quality &amp; Impact</span>
-      </div>
+      <div class="stat-item"><span class="counter stat-num" data-target="100" data-suffix="+">0</span><span class="stat-label">Projects Delivered</span></div>
+      <div class="stat-item"><span class="counter stat-num" data-target="50"  data-suffix="+">0</span><span class="stat-label">Happy Clients</span></div>
+      <div class="stat-item"><span class="counter stat-num" data-target="100" data-suffix="%">0</span><span class="stat-label">Quality & Impact</span></div>
     </div>
-
     <div class="stats-quote">
-      <span class="quote-mark">"</span>
-      Every great product starts with a problem worth solving.
-      <br/><br/><span class="accent">Let's build what's next.</span>
+      <span class="qm">"</span>
+      Every great product starts with a problem worth solving.<br/><br/>
+      <span class="accent">Let's build what's next.</span>
     </div>
   </section>
+</div>
 
-  <!-- ░░ WHY MAL-X ░░ -->
-  <section class="why-section">
-    <div class="section-header">
-      <div class="section-label">WHY MAL-X</div>
-      <h2 class="section-title">Technology With Purpose</h2>
-      <p class="section-desc">We're not just developers. We're builders who care about outcomes — yours and your users'.</p>
+<!-- WHY MAL-X -->
+<section class="why-section">
+  <div class="section-header reveal-up">
+    <div class="sl">WHY MAL-X</div>
+    <h2 class="st">Technology With Purpose</h2>
+    <p class="sd">We're not just developers — we're builders who care about outcomes.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card card-3d si" data-si="0"><div class="wi"><svg viewBox="0 0 32 32" fill="none"><path d="M4 20l5-10 5 6 4-8 5 10 4-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 28h24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><h4>Fast Delivery</h4><p>Simple projects in days, complex ones on a clear timeline. You always know what to expect.</p></div>
+    <div class="why-card card-3d si" data-si="1"><div class="wi"><svg viewBox="0 0 32 32" fill="none"><path d="M6 10h20M6 16h14M6 22h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="6" width="26" height="20" rx="3" stroke="currentColor" stroke-width="2"/></svg></div><h4>Clean Code</h4><p>Documented and maintainable. No mystery code, no lock-in. Everything handed over fully.</p></div>
+    <div class="why-card card-3d si" data-si="2"><div class="wi"><svg viewBox="0 0 32 32" fill="none"><path d="M4 24L16 4l12 20H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 14v5M16 21v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h4>Transparent Pricing</h4><p>Upfront quotes, no hidden fees. We explain every cost before we start any work.</p></div>
+    <div class="why-card card-3d si" data-si="3"><div class="wi"><svg viewBox="0 0 32 32" fill="none"><circle cx="12" cy="10" r="5" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="14" r="4" stroke="currentColor" stroke-width="2"/><path d="M2 26c0-5 4-8 10-8s10 3 10 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 22c3 0 6 2 6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h4>Africa-First Thinking</h4><p>Built for real African conditions — variable connectivity, mobile-first, local payments.</p></div>
+    <div class="why-card card-3d si" data-si="4"><div class="wi"><svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2"/><path d="M10 16l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h4>Full Ownership</h4><p>Source code, credentials, docs — all yours. No subscriptions, no strings attached.</p></div>
+    <div class="why-card card-3d si" data-si="5"><div class="wi"><svg viewBox="0 0 32 32" fill="none"><path d="M6 16h4l3-8 5 16 3-10 3 6 3-4h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h4>Long-Term Partner</h4><p>We monitor, maintain and evolve your product as your business grows. Not just a vendor.</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <canvas class="wave-canvas" id="wave-canvas"></canvas>
+  <div class="contact-inner">
+    <div class="contact-header reveal-up">
+      <div class="sl">GET IN TOUCH</div>
+      <h2 class="contact-heading">Let's Build<br/><span class="accent">Something.</span></h2>
+      <p class="contact-sub">Have a project in mind? Drop us a message — we reply within 24 hours.</p>
+      <div class="cdetails">
+        <div class="cd"><svg viewBox="0 0 20 20" fill="none"><path d="M3 5h14l-7 7-7-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="2" y="5" width="16" height="11" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>hello@mal-x.com</div>
+        <div class="cd"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2C6.686 2 4 4.686 4 8c0 5 6 10 6 10s6-5 6-10c0-3.314-2.686-6-6-6z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/></svg>Nairobi, Kenya</div>
+        <div class="cd"><svg viewBox="0 0 20 20" fill="none"><path d="M3 6a1 1 0 011-1h2l2 4-1.5 1.5a11 11 0 004 4L12 13l4 2v2a1 1 0 01-1 1C7 18 2 13 2 7a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>+254 700 000 000</div>
+      </div>
+      <div class="cnote"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v4M8 5.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Free consultation. No commitment required.</div>
     </div>
-
-    <div class="why-grid">
-      <div class="why-card">
-        <div class="why-icon">
-          <svg viewBox="0 0 32 32" fill="none"><path d="M4 20l5-10 5 6 4-8 5 10 4-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 28h24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <div class="contact-form-wrap reveal-left">
+      <div id="form-status" class="form-status hidden" role="alert"></div>
+      <form id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="John Doe" autocomplete="name" required/><p class="field-error hidden" data-for="name"></p></div>
+          <div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="john@company.com" autocomplete="email" required/><p class="field-error hidden" data-for="email"></p></div>
         </div>
-        <h4>Fast Delivery</h4>
-        <p>We move fast without cutting corners. Simple projects in days, complex ones on a clear timeline — you always know when to expect delivery.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">
-          <svg viewBox="0 0 32 32" fill="none"><path d="M6 10h20M6 16h14M6 22h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="6" width="26" height="20" rx="3" stroke="currentColor" stroke-width="2"/></svg>
-        </div>
-        <h4>Clean Code</h4>
-        <p>No bloated frameworks, no mystery code. Everything we write is documented, maintainable and fully handed over to you at the end.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">
-          <svg viewBox="0 0 32 32" fill="none"><path d="M4 24L16 4l12 20H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 14v5M16 21v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </div>
-        <h4>Transparent Pricing</h4>
-        <p>No hidden fees, no surprise invoices. We quote upfront, explain every cost and only proceed once you're fully comfortable with the scope.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">
-          <svg viewBox="0 0 32 32" fill="none"><circle cx="12" cy="10" r="5" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="14" r="4" stroke="currentColor" stroke-width="2"/><path d="M2 26c0-5 4-8 10-8s10 3 10 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 22c3 0 6 2 6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </div>
-        <h4>Africa-First Thinking</h4>
-        <p>We build for real African conditions — variable connectivity, mobile-first users, local payment integrations and the nuances of emerging markets.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">
-          <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2"/><path d="M10 16l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h4>Full Ownership</h4>
-        <p>When we're done, it's yours — completely. Source code, credentials, documentation. No lock-in, no ongoing licence fees, no strings attached.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">
-          <svg viewBox="0 0 32 32" fill="none"><path d="M6 16h4l3-8 5 16 3-10 3 6 3-4h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h4>Long-Term Partnership</h4>
-        <p>We don't disappear after launch. We monitor, maintain and evolve your product as your business grows — a true technology partner, not just a vendor.</p>
-      </div>
+        <div class="form-group"><label for="service">Service</label><select id="service" name="service"><option value="">Select a service...</option><option>Simple Website</option><option>Web Application</option><option>Mobile App</option><option>UI/UX Design</option><option>Maintenance & Support</option><option>Tech Consulting</option><option>Not sure yet</option></select></div>
+        <div class="form-group"><label for="budget">Budget</label><select id="budget" name="budget"><option value="">Select a range...</option><option>Under $500</option><option>$500 – $2,000</option><option>$2,000 – $10,000</option><option>$10,000+</option><option>Let's discuss</option></select></div>
+        <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" rows="4" placeholder="Describe your idea, goals, timeline..." required></textarea><p class="field-error hidden" data-for="message"></p></div>
+        <button type="submit" id="submit-btn" class="mag"><span>Send Message</span><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h12M10 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      </form>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ░░ CONTACT ░░ -->
-  <section id="contact" class="contact-section">
-    <div class="contact-inner">
-      <div class="contact-header">
-        <div class="section-label">GET IN TOUCH</div>
-        <h2 class="contact-heading">Let's Build<br/><span class="accent">Something.</span></h2>
-        <p class="contact-sub">Have a project in mind? Ready to take your business digital? Or just curious about what's possible? Drop us a message and we'll get back to you within 24 hours.</p>
-        <div class="contact-details">
-          <div class="contact-detail">
-            <svg viewBox="0 0 20 20" fill="none"><path d="M3 5h14l-7 7-7-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="2" y="5" width="16" height="11" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
-            <span>hello@mal-x.com</span>
-          </div>
-          <div class="contact-detail">
-            <svg viewBox="0 0 20 20" fill="none"><path d="M10 2C6.686 2 4 4.686 4 8c0 5 6 10 6 10s6-5 6-10c0-3.314-2.686-6-6-6z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
-            <span>Nairobi, Kenya</span>
-          </div>
-          <div class="contact-detail">
-            <svg viewBox="0 0 20 20" fill="none"><path d="M3 6a1 1 0 011-1h2l2 4-1.5 1.5a11 11 0 004 4L12 13l4 2v2a1 1 0 01-1 1C7 18 2 13 2 7a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-            <span>+254 700 000 000</span>
-          </div>
-        </div>
-        <div class="contact-note">
-          <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v4M8 5.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          Free consultation on all new projects. No commitment required.
-        </div>
-      </div>
-
-      <div class="contact-form-wrap">
-        <div id="form-status" class="form-status hidden" role="alert"></div>
-
-        <form id="contact-form" novalidate>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">Your Name</label>
-              <input id="name" name="name" type="text" placeholder="John Doe" autocomplete="name" required />
-              <p class="field-error hidden" data-for="name"></p>
-            </div>
-            <div class="form-group">
-              <label for="email">Your Email</label>
-              <input id="email" name="email" type="email" placeholder="john@company.com" autocomplete="email" required />
-              <p class="field-error hidden" data-for="email"></p>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="service">Service Needed</label>
-            <select id="service" name="service">
-              <option value="">Select a service...</option>
-              <option>Simple Website</option>
-              <option>Web Application</option>
-              <option>Mobile App</option>
-              <option>UI/UX Design</option>
-              <option>Maintenance &amp; Support</option>
-              <option>Tech Consulting</option>
-              <option>Not sure yet</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="budget">Estimated Budget</label>
-            <select id="budget" name="budget">
-              <option value="">Select a range...</option>
-              <option>Under $500</option>
-              <option>$500 – $2,000</option>
-              <option>$2,000 – $10,000</option>
-              <option>$10,000+</option>
-              <option>Let's discuss</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="message">Tell Us About Your Project</label>
-            <textarea id="message" name="message" rows="5" placeholder="Describe your idea, goals, timeline or anything else you'd like us to know..." required></textarea>
-            <p class="field-error hidden" data-for="message"></p>
-          </div>
-
-          <button type="submit" id="submit-btn">Send Message &rarr;</button>
-        </form>
+<!-- FOOTER -->
+<footer class="site-footer">
+  <canvas class="footer-canvas" id="footer-canvas"></canvas>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <!-- LOGO: replace div below with <img src="logo.png" class="nav-logo" alt="Mal-X"/> -->
+      <img src="images/text_logo.png" class="nav-logo" alt="Mal-X"/>
+      <p class="footer-tagline">We partner with visionaries, startups and enterprises to build digital products that <span class="accent">scale</span> and create <span class="accent">impact</span>. For Africa. For the world.</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <span class="social-handle">@malxtechnologies</span>
       </div>
     </div>
-  </section>
-
-  <!-- ░░ FOOTER ░░ -->
-  <footer class="site-footer">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <!-- LOGO PLACEHOLDER: Replace this div with your <img src="logo.png" /> tag -->
-        <img src="images/text_logo.png" alt="Mal-X Technologies" class="nav-logo" />
-        <p class="footer-tagline">We partner with visionaries, startups and enterprises to build digital products that <span class="accent">scale</span> and create <span class="accent">impact</span>. For Africa. For the world.</p>
-        <div class="footer-socials">
-          <a href="#" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-          </a>
-          <a href="https://www.instagram.com/malxtechnologies/" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          </a>
-          <a href="#" aria-label="X (Twitter)">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <span class="social-handle">@malxtechnologies</span>
-        </div>
-      </div>
-
-      <div class="footer-links">
-        <div class="footer-col">
-          <h5>Services</h5>
-          <a href="#services">Web Development</a>
-          <a href="#services">Simple Websites</a>
-          <a href="#services">Mobile Apps</a>
-          <a href="#services">UI/UX Design</a>
-          <a href="#services">Maintenance</a>
-          <a href="#services">Tech Consulting</a>
-        </div>
-        <div class="footer-col">
-          <h5>Company</h5>
-          <a href="#process">Our Process</a>
-          <a href="#stats">About Us</a>
-          <a href="#contact">Contact</a>
-          <a href="#contact">Free Consultation</a>
-        </div>
-        <div class="footer-col">
-          <h5>Contact</h5>
-          <a href="mailto:hello@mal-x.com">hello@mal-x.com</a>
-          <a href="tel:+254700000000">+254 700 000 000</a>
-          <span>Nairobi, Kenya</span>
-        </div>
-      </div>
+    <div class="footer-links">
+      <div class="footer-col"><h5>Services</h5><a href="#services">Web Development</a><a href="#services">Simple Websites</a><a href="#services">Mobile Apps</a><a href="#services">UI/UX Design</a><a href="#services">Maintenance</a><a href="#services">Consulting</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="#process">Our Process</a><a href="#stats">About Us</a><a href="#contact">Contact</a><a href="#contact">Free Consultation</a></div>
+      <div class="footer-col"><h5>Contact</h5><a href="mailto:hello@mal-x.com">hello@mal-x.com</a><a href="tel:+254700000000">+254 700 000 000</a><span>Nairobi, Kenya</span></div>
     </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Mal-X Technologies. All rights reserved.</span>
+    <!-- LOGOMARK: replace div with <img src="logomark.png" class="footer-logomark" alt="Mal-X"/> -->
+    <img src="images/M_logo.png" class="footer-logomark" alt="Mal-X"/>
+  </div>
+</footer>
 
-    <div class="footer-bottom">
-      <span>© 2026 Mal-X Technologies. All rights reserved.</span>
-      <!-- LOGO MARK PLACEHOLDER: Replace with your official logo mark image -->
-      <img src="images/M_logo.png" alt="Mal-X Technologies" class="nav-logo" />
-      </div>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
