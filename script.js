@@ -1,244 +1,520 @@
 /* Mal-X Technologies — main.js */
 (() => {
-"use strict";
+'use strict';
 
-/* ── LOADER ── */
-const ldBar = document.getElementById('ld-bar');
-const ldPct = document.getElementById('ld-pct');
+/* ══════════════════════════════════════
+   LOADER
+══════════════════════════════════════ */
+const ldFill = document.getElementById('ld-fill');
+const ldPct  = document.getElementById('ld-pct');
+const ldMsg  = document.getElementById('ld-msg');
 const loader = document.getElementById('loader');
-let pct = 0;
-const ldInt = setInterval(() => {
-  pct += Math.random() * 18;
-  if (pct >= 100) { pct = 100; clearInterval(ldInt); setTimeout(() => loader.classList.add('done'), 400); }
-  ldBar.style.width = pct + '%';
-  ldPct.textContent = Math.floor(pct) + '%';
-}, 120);
 
-/* ── PARTICLE BG CANVAS ── */
-const bgC = document.getElementById('bg-canvas');
-const bgX = bgC.getContext('2d');
-let W, H;
-function resizeBg() { W = bgC.width = window.innerWidth; H = bgC.height = window.innerHeight; }
-resizeBg(); window.addEventListener('resize', resizeBg);
-const mouse = { x: -999, y: -999 };
-window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-class P { constructor() { this.reset(); }
-  reset() { this.x = Math.random()*W; this.y = Math.random()*H; this.r = Math.random()*1.4+.3; this.vx=(Math.random()-.5)*.25; this.vy=(Math.random()-.5)*.25; this.a=Math.random()*.45+.08; }
-  update() { this.x+=this.vx; this.y+=this.vy; const dx=this.x-mouse.x,dy=this.y-mouse.y,d=Math.hypot(dx,dy); if(d<100){this.x+=dx/d*1.2;this.y+=dy/d*1.2;} if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset(); }
-  draw() { bgX.beginPath(); bgX.arc(this.x,this.y,this.r,0,Math.PI*2); bgX.fillStyle=`rgba(21,101,255,${this.a})`; bgX.fill(); }
-}
-const pts = Array.from({length:130},()=>new P());
-function animBg() {
-  bgX.clearRect(0,0,W,H);
-  pts.forEach(p=>{p.update();p.draw();});
-  for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
-    const d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);
-    if(d<90){bgX.beginPath();bgX.moveTo(pts[i].x,pts[i].y);bgX.lineTo(pts[j].x,pts[j].y);bgX.strokeStyle=`rgba(21,101,255,${.07*(1-d/90)})`;bgX.lineWidth=.4;bgX.stroke();}
-  }
-  requestAnimationFrame(animBg);
-}
-animBg();
-
-/* ── CURSOR ── */
-const dot = document.getElementById('cur-dot');
-const ring = document.getElementById('cur-ring');
-let rx=0,ry=0,mx=0,my=0;
-window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
-function animCursor(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animCursor);}
-animCursor();
-document.querySelectorAll('a,button,.card-3d,.svc-card,.why-card').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{ring.style.width='54px';ring.style.height='54px';ring.style.borderColor='rgba(21,101,255,.9)';});
-  el.addEventListener('mouseleave',()=>{ring.style.width='32px';ring.style.height='32px';ring.style.borderColor='rgba(21,101,255,.6)';});
-});
-
-/* ── MAGNETIC BUTTONS ── */
-document.querySelectorAll('.mag').forEach(el=>{
-  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();const x=e.clientX-(r.left+r.width/2);const y=e.clientY-(r.top+r.height/2);el.style.transform=`translate(${x*.22}px,${y*.22}px)`;});
-  el.addEventListener('mouseleave',()=>{el.style.transform='';});
-});
-
-/* ── NAV SCROLL ── */
-const hdr=document.getElementById('site-header');
-window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
-
-/* ── MOBILE NAV ── */
-const hamburger=document.getElementById('hamburger');
-const mNav=document.getElementById('mobile-nav');
-const mOverlay=document.getElementById('mobile-nav-overlay');
-function toggleNav(open){hamburger.classList.toggle('open',open);mNav.classList.toggle('open',open);mOverlay.classList.toggle('open',open);document.body.style.overflow=open?'hidden':'';}
-hamburger.addEventListener('click',()=>toggleNav(!mNav.classList.contains('open')));
-mOverlay.addEventListener('click',()=>toggleNav(false));
-document.querySelectorAll('.mnav-link').forEach(l=>l.addEventListener('click',()=>toggleNav(false)));
-
-/* ── 3D CARD TILT ── */
-document.querySelectorAll('.card-3d').forEach(card=>{
-  card.addEventListener('mousemove',e=>{
-    const r=card.getBoundingClientRect();
-    const x=(e.clientX-r.left)/r.width-.5;
-    const y=(e.clientY-r.top)/r.height-.5;
-    card.style.transform=`perspective(600px) rotateY(${x*16}deg) rotateX(${-y*16}deg) translateZ(10px)`;
-  });
-  card.addEventListener('mouseleave',()=>{card.style.transform='perspective(600px) rotateY(0) rotateX(0) translateZ(0)';});
-});
-
-/* ── SCROLL REVEAL ── */
-const rvObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;const d=parseFloat(el.dataset.delay||0);setTimeout(()=>el.classList.add('vis'),d*1000);rvObs.unobserve(el);});},{threshold:.1});
-document.querySelectorAll('.reveal-up,.reveal-left,.reveal-scale').forEach(el=>rvObs.observe(el));
-
-/* Word reveal */
-const wrObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;const d=parseInt(el.dataset.delay||0);setTimeout(()=>el.classList.add('vis'),d*150+200);wrObs.unobserve(el);});},{threshold:.1});
-document.querySelectorAll('.wr').forEach(el=>wrObs.observe(el));
-
-/* Stagger cards */
-const siObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;const i=parseInt(el.dataset.si||0);setTimeout(()=>el.classList.add('vis'),i*110);siObs.unobserve(el);});},{threshold:.08});
-document.querySelectorAll('.si').forEach(el=>siObs.observe(el));
-
-/* ── COUNTERS ── */
-const ctrObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;const target=parseInt(el.dataset.target);const suffix=el.dataset.suffix||'';let cur=0;const inc=target/90;const t=setInterval(()=>{cur+=inc;if(cur>=target){cur=target;clearInterval(t);}el.textContent=Math.floor(cur)+suffix;},16);ctrObs.unobserve(el);});},{threshold:.5});
-document.querySelectorAll('.counter').forEach(el=>ctrObs.observe(el));
-
-/* ── HERO BADGE REVEAL ── */
-const badgeObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('vis');badgeObs.unobserve(e.target);});},{threshold:.1});
-document.querySelectorAll('.hero-badge').forEach(el=>badgeObs.observe(el));
-
-/* ── TYPEWRITER CODE WINDOW ── */
-const codeEl=document.querySelector('.bs-code');
-if(codeEl){
-  const origHTML=codeEl.innerHTML;
-  codeEl.innerHTML='<span class="cblink"></span>';
-  let i=0;const chars=[...origHTML];
-  function typeChar(){if(i>=chars.length)return;const blink=codeEl.querySelector('.cblink');let chunk='';while(i<chars.length&&chars[i]!=='<'){chunk+=chars[i++];}if(chars[i]==='<'){while(i<chars.length&&chars[i]!=='>'){chunk+=chars[i++];}if(i<chars.length)chunk+=chars[i++];}const span=document.createElement('span');span.innerHTML=chunk;codeEl.insertBefore(span,blink);setTimeout(typeChar,28);}
-  setTimeout(typeChar,1200);
-}
-
-/* ── PROCESS CANVAS (flowing lines) ── */
-const procC=document.getElementById('proc-canvas');
-if(procC){
-  const procX=procC.getContext('2d');
-  function resizeProc(){procC.width=procC.offsetWidth;procC.height=procC.offsetHeight;}
-  resizeProc(); window.addEventListener('resize',resizeProc);
-  const lines=Array.from({length:6},()=>({x:Math.random()*procC.width,y:Math.random()*procC.height,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,len:Math.random()*80+40,a:Math.random()*.3+.05}));
-  function animProc(){
-    procX.clearRect(0,0,procC.width,procC.height);
-    lines.forEach(l=>{
-      l.x+=l.vx;l.y+=l.vy;
-      if(l.x<0||l.x>procC.width)l.vx*=-1;
-      if(l.y<0||l.y>procC.height)l.vy*=-1;
-      const angle=Math.atan2(l.vy,l.vx);
-      procX.beginPath();procX.moveTo(l.x,l.y);procX.lineTo(l.x+Math.cos(angle)*l.len,l.y+Math.sin(angle)*l.len);
-      procX.strokeStyle=`rgba(21,101,255,${l.a})`;procX.lineWidth=1;procX.stroke();
-    });
-    requestAnimationFrame(animProc);
-  }
-  animProc();
-}
-
-/* ── WAVE CANVAS (contact section) ── */
-const waveC=document.getElementById('wave-canvas');
-if(waveC){
-  const wX=waveC.getContext('2d');
-  function resizeWave(){waveC.width=waveC.offsetWidth;waveC.height=waveC.offsetHeight;}
-  resizeWave(); window.addEventListener('resize',resizeWave);
-  let wt=0;
-  function animWave(){
-    wX.clearRect(0,0,waveC.width,waveC.height);
-    [1,2,3].forEach((layer,i)=>{
-      wX.beginPath();
-      const amp=18+i*8,freq=.006-i*.001,spd=.012+i*.004,yBase=waveC.height*(0.3+i*.2);
-      for(let x=0;x<=waveC.width;x+=2){
-        const y=yBase+Math.sin(x*freq+wt*(spd*(i%2?1:-1)))*amp+Math.cos(x*freq*.6+wt*spd*.7)*amp*.5;
-        x===0?wX.moveTo(x,y):wX.lineTo(x,y);
-      }
-      wX.strokeStyle=`rgba(21,101,255,${.05+i*.03})`;wX.lineWidth=1.5;wX.stroke();
-    });
-    wt+=1;requestAnimationFrame(animWave);
-  }
-  animWave();
-}
-
-/* ── FOOTER CANVAS (star field) ── */
-const ftC=document.getElementById('footer-canvas');
-if(ftC){
-  const ftX=ftC.getContext('2d');
-  function resizeFt(){ftC.width=ftC.offsetWidth;ftC.height=ftC.offsetHeight;}
-  resizeFt(); window.addEventListener('resize',resizeFt);
-  const stars=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:Math.random()*.8+.2,a:Math.random(),da:(Math.random()-.5)*.008}));
-  function animFt(){
-    ftX.clearRect(0,0,ftC.width,ftC.height);
-    stars.forEach(s=>{
-      s.a+=s.da;if(s.a>1||s.a<0)s.da*=-1;
-      ftX.beginPath();ftX.arc(s.x*ftC.width,s.y*ftC.height,s.r,0,Math.PI*2);
-      ftX.fillStyle=`rgba(21,101,255,${s.a*.4})`;ftX.fill();
-    });
-    requestAnimationFrame(animFt);
-  }
-  animFt();
-}
-
-/* ── DEPLOY CARD STEP CYCLING ── */
-const dsIds=['ds1','ds2','ds3'];
-let dsIdx=0;
-function cycleDeploy(){
-  dsIds.forEach((id,i)=>{
-    const el=document.getElementById(id);if(!el)return;
-    el.className='ds'+(i<dsIdx?' done':i===dsIdx?' act':'');
-  });
-  dsIdx=(dsIdx+1)%(dsIds.length+2);
-  setTimeout(cycleDeploy,dsIdx===0?1500:900);
-}
-setTimeout(cycleDeploy,2000);
-
-/* ── NOTIFICATION CYCLING ── */
-const notifs=[
-  {i:'🚀',t:'New Project Started',    s:'E-commerce · React · Node'},
-  {i:'✅',t:'Deployment Successful',  s:'v2.4.1 is live on prod'},
-  {i:'📱',t:'Mobile App Submitted',   s:'iOS App Store · Flutter'},
-  {i:'🎨',t:'Design Approved',         s:'UI/UX · Figma Handoff'},
-  {i:'🔒',t:'Security Audit Passed',  s:'All checks green ✓'},
+const MSGS = [
+  'initialising',
+  'loading engine',
+  'building views',
+  'almost ready',
+  'welcome.',
 ];
-let nIdx=0;
-const nCard=document.getElementById('hfc-notif');
-const niEl=document.getElementById('ni');
-const ntEl=document.getElementById('nt');
-const nsEl=document.getElementById('ns');
-function cycleNotif(){
-  if(!nCard)return;
-  nCard.style.opacity='0'; nCard.style.transform='translateY(-150%) translateX(14px)';
-  setTimeout(()=>{
-    nIdx=(nIdx+1)%notifs.length;
-    niEl.textContent=notifs[nIdx].i;
-    ntEl.textContent=notifs[nIdx].t;
-    nsEl.textContent=notifs[nIdx].s;
-    nCard.style.opacity='1'; nCard.style.transform='translateY(-150%) translateX(0)';
-  },380);
-}
-setInterval(cycleNotif,3800);
 
-/* ── FORM ── */
-const form=document.getElementById('contact-form');
-const statusBox=document.getElementById('form-status');
-const submitBtn=document.getElementById('submit-btn');
-if(!form)return;
-const RULES={name:{required:true,minLength:2,label:'Name'},email:{required:true,pattern:/^[^\s@]+@[^\s@]+\.[^\s@]+$/,label:'Email'},message:{required:true,minLength:10,label:'Message'}};
-function vf(field){const rule=RULES[field.name];const v=field.value.trim();if(!rule)return'';if(rule.required&&!v)return`${rule.label} is required.`;if(rule.minLength&&v.length<rule.minLength)return`${rule.label} must be at least ${rule.minLength} chars.`;if(rule.pattern&&!rule.pattern.test(v))return`Please enter a valid ${rule.label.toLowerCase()}.`;return'';}
-function sfe(name,msg){const f=form.elements[name];const e=form.querySelector(`[data-for="${name}"]`);if(!f||!e)return;if(msg){f.classList.add('invalid');e.textContent=msg;e.classList.remove('hidden');}else{f.classList.remove('invalid');e.textContent='';e.classList.add('hidden');}}
-function va(){let ok=true;for(const n of Object.keys(RULES)){const err=vf(form.elements[n]);sfe(n,err);if(err)ok=false;}return ok;}
-for(const n of Object.keys(RULES)){const f=form.elements[n];if(!f)continue;f.addEventListener('blur',()=>sfe(n,vf(f)));f.addEventListener('input',()=>{if(f.classList.contains('invalid'))sfe(n,vf(f));});}
-form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  statusBox.textContent='';statusBox.className='form-status hidden';
-  if(!va())return;
-  const payload={name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),service:form.elements.service?.value||'',budget:form.elements.budget?.value||'',message:form.elements.message.value.trim()};
-  submitBtn.disabled=true;submitBtn.querySelector('span').textContent='Sending…';
-  try{
-    const ENDPOINT='/api/contact'; // ← replace with your Formspree URL
-    const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
-    if(!res.ok)throw new Error(res.status);
-    statusBox.textContent='🚀 Message sent! We\'ll be in touch within 24 hours.';statusBox.className='form-status success';
-    form.reset();
-  }catch(err){
-    statusBox.textContent='Something went wrong. Email us at hello@mal-x.com';statusBox.className='form-status error';
-  }finally{submitBtn.disabled=false;submitBtn.querySelector('span').textContent='Send Message';}
-});
+let pct = 0, msgIdx = 0;
+
+const ldInt = setInterval(() => {
+  pct += Math.random() * 15 + 4;
+  if (pct >= 100) { pct = 100; clearInterval(ldInt); }
+
+  if (ldFill) ldFill.style.width = pct + '%';
+  if (ldPct)  ldPct.textContent  = Math.floor(pct) + '%';
+
+  const newIdx = Math.min(Math.floor(pct / 25), MSGS.length - 1);
+  if (newIdx !== msgIdx) {
+    msgIdx = newIdx;
+    if (ldMsg) {
+      ldMsg.style.opacity = '0';
+      setTimeout(() => {
+        ldMsg.textContent  = MSGS[msgIdx];
+        ldMsg.style.opacity = '1';
+      }, 160);
+    }
+  }
+
+  if (pct >= 100) {
+    setTimeout(() => {
+      loader.classList.add('done');
+      initApp();
+    }, 600);
+  }
+}, 100);
+
+/* ══════════════════════════════════════
+   BACKGROUND — slow drifting grid lines
+   Architectural, not decorative.
+══════════════════════════════════════ */
+function initThree() {
+  const canvas = document.getElementById('three-bg');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = innerWidth;
+    canvas.height = innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  /* A sparse grid of slow-moving horizontal and vertical lines
+     that drift very slightly — suggests structure without dominating */
+  const COLS = 8, ROWS = 6;
+  const lines = [];
+
+  /* Vertical lines */
+  for (let i = 0; i <= COLS; i++) {
+    lines.push({
+      type: 'v',
+      pos: i / COLS,          /* 0..1 across width */
+      offset: Math.random() * Math.PI * 2,
+      speed: (Math.random() - 0.5) * 0.00015,
+      opacity: Math.random() * 0.04 + 0.02,
+    });
+  }
+  /* Horizontal lines */
+  for (let i = 0; i <= ROWS; i++) {
+    lines.push({
+      type: 'h',
+      pos: i / ROWS,
+      offset: Math.random() * Math.PI * 2,
+      speed: (Math.random() - 0.5) * 0.00012,
+      opacity: Math.random() * 0.04 + 0.02,
+    });
+  }
+
+  let t = 0;
+  (function draw() {
+    requestAnimationFrame(draw);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    t++;
+
+    lines.forEach(l => {
+      /* Each line drifts gently using a sine wave */
+      const drift = Math.sin(t * l.speed * 60 + l.offset) * 0.012;
+      const p = l.pos + drift;
+
+      ctx.beginPath();
+      ctx.strokeStyle = `rgba(157,180,198,${l.opacity})`;
+      ctx.lineWidth = 1;
+
+      if (l.type === 'v') {
+        const x = p * canvas.width;
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+      } else {
+        const y = p * canvas.height;
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+      }
+      ctx.stroke();
+    });
+
+    /* Single large faint circle — anchors the composition */
+    const cx = canvas.width * 0.78, cy = canvas.height * 0.45;
+    const r  = Math.min(canvas.width, canvas.height) * 0.32;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(157,180,198,0.04)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    /* Inner circle */
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.55, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(157,180,198,0.03)';
+    ctx.stroke();
+  })();
+}
+
+/* ══════════════════════════════════════
+   APP INIT
+══════════════════════════════════════ */
+function initApp() {
+  initThree();
+  initCursor();
+  initNav();
+  initMobileMenu();
+  initMag();
+  showView('home', false);
+  initServiceAccordion();
+  initProcessDrag();
+  initForm();
+}
+
+/* ══════════════════════════════════════
+   CURSOR
+══════════════════════════════════════ */
+function initCursor() {
+  const dot  = document.getElementById('cur-dot');
+  const ring = document.getElementById('cur-ring');
+  if (!dot || !ring) return;
+
+  let rx = 0, ry = 0, mx = 0, my = 0;
+
+  window.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx + 'px';
+    dot.style.top  = my + 'px';
+  });
+
+  (function tickRing() {
+    rx += (mx - rx) * 0.14;
+    ry += (my - ry) * 0.14;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(tickRing);
+  })();
+
+  /* Expand ring on interactive elements */
+  document.querySelectorAll('button, a, .svc-item-header, .cl-item').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('expand'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('expand'));
+  });
+}
+
+/* ══════════════════════════════════════
+   SPA ROUTER
+══════════════════════════════════════ */
+let current = 'home', busy = false;
+
+function showView(name, animate = true) {
+  if (name === current && animate) return;
+  if (busy) return;
+
+  const isMobile = innerWidth <= 900;
+
+  if (animate && !isMobile) {
+    busy = true;
+    const wipe = document.getElementById('wipe');
+    wipe.className = 'in';
+    setTimeout(() => {
+      switchView(name);
+      wipe.className = 'out';
+      setTimeout(() => { wipe.className = ''; busy = false; }, 400);
+    }, 400);
+  } else {
+    busy = false;
+    switchView(name);
+  }
+}
+
+function switchView(name) {
+  const prev   = document.getElementById('v-' + current);
+  const next   = document.getElementById('v-' + name);
+  const footer = document.getElementById('shared-footer');
+  if (!next) return;
+
+  /* Hide previous */
+  if (prev && prev !== next) {
+    prev.classList.remove('active', 'entering');
+    prev.classList.add('leaving');
+    setTimeout(() => prev.classList.remove('leaving'), 350);
+  }
+
+  /* Show next */
+  next.classList.remove('leaving');
+  next.classList.add('active', 'entering');
+  setTimeout(() => next.classList.remove('entering'), 600);
+
+  /* Move footer into the active view's slot */
+  const slot = document.getElementById(name + '-footer-slot');
+  if (footer) {
+    if (slot) slot.appendChild(footer);
+    else next.appendChild(footer);
+  }
+
+  /* Rewire footer nav buttons after DOM move */
+  footer?.querySelectorAll('.nav-btn').forEach(wireNavBtn);
+
+  current = name;
+  next.scrollTop = 0;
+
+  updateDots(name);
+  updateNavLinks(name);
+
+  /* Re-attach mag to new view */
+  attachMag(next);
+
+  /* Trigger reveal animations */
+  setTimeout(() => revealView(next), 150);
+
+  /* Reset process timeline hint */
+  if (name === 'process') resetProcessHint();
+}
+
+function updateDots(name) {
+  document.querySelectorAll('.vd').forEach(d =>
+    d.classList.toggle('active', d.dataset.view === name)
+  );
+}
+
+function updateNavLinks(name) {
+  document.querySelectorAll('.nav-link').forEach(l =>
+    l.classList.toggle('active', l.dataset.view === name)
+  );
+}
+
+/* ══════════════════════════════════════
+   NAV WIRING
+══════════════════════════════════════ */
+function wireNavBtn(btn) {
+  btn.onclick = () => {
+    const v = btn.dataset.view;
+    if (v) { showView(v); closeMobileMenu(); }
+  };
+}
+
+function initNav() {
+  document.querySelectorAll('.nav-btn').forEach(wireNavBtn);
+  window.addEventListener('scroll', () => {}, { passive: true });
+}
+
+/* ══════════════════════════════════════
+   MOBILE MENU
+══════════════════════════════════════ */
+function initMobileMenu() {
+  const burger  = document.getElementById('burger');
+  const menu    = document.getElementById('mob-menu');
+  const overlay = document.getElementById('mob-overlay');
+  const close   = document.getElementById('mob-close');
+
+  if (!burger || !menu) return;
+
+  burger.addEventListener('click', openMobileMenu);
+  close?.addEventListener('click', closeMobileMenu);
+  overlay?.addEventListener('click', closeMobileMenu);
+}
+
+function openMobileMenu() {
+  document.getElementById('burger')?.classList.add('open');
+  document.getElementById('mob-menu')?.classList.add('open');
+}
+
+function closeMobileMenu() {
+  document.getElementById('burger')?.classList.remove('open');
+  document.getElementById('mob-menu')?.classList.remove('open');
+}
+
+/* ══════════════════════════════════════
+   MAGNETIC BUTTONS
+══════════════════════════════════════ */
+function attachMag(root) {
+  (root || document).querySelectorAll('.mag').forEach(el => {
+    el.onmousemove = e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width  / 2)) * 0.2;
+      const y = (e.clientY - (r.top  + r.height / 2)) * 0.2;
+      el.style.transform = `translate(${x}px, ${y}px)`;
+    };
+    el.onmouseleave = () => { el.style.transform = ''; };
+  });
+}
+
+function initMag() { attachMag(document); }
+
+/* ══════════════════════════════════════
+   REVEAL ANIMATIONS
+   Only .reveal elements — triggered once per view enter
+══════════════════════════════════════ */
+function revealView(view) {
+  const els = view.querySelectorAll('.reveal');
+  els.forEach((el, i) => {
+    el.classList.remove('vis');
+    setTimeout(() => el.classList.add('vis'), i * 80 + 60);
+  });
+
+  /* Counters */
+  view.querySelectorAll('.counter').forEach(el => {
+    const target = parseInt(el.dataset.target || 0);
+    const suffix = el.dataset.suffix || '';
+    let cur = 0;
+    const step = target / 70;
+    const t = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = Math.floor(cur) + suffix;
+      if (cur >= target) clearInterval(t);
+    }, 16);
+  });
+}
+
+/* ══════════════════════════════════════
+   SERVICE ACCORDION
+══════════════════════════════════════ */
+function initServiceAccordion() {
+  const items = document.querySelectorAll('.svc-item');
+  items.forEach(item => {
+    const header = item.querySelector('.svc-item-header');
+    if (!header) return;
+    header.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      /* Close all */
+      items.forEach(i => i.classList.remove('open'));
+      /* Open clicked unless it was already open */
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+}
+
+/* ══════════════════════════════════════
+   PROCESS — DRAG TO SCROLL
+══════════════════════════════════════ */
+function initProcessDrag() {
+  const wrap = document.getElementById('proc-scroll');
+  if (!wrap) return;
+
+  let down = false, startX = 0, scrollStart = 0;
+
+  wrap.addEventListener('mousedown', e => {
+    down = true; startX = e.clientX; scrollStart = wrap.scrollLeft;
+    wrap.classList.add('dragging');
+  });
+  window.addEventListener('mouseup', () => {
+    down = false; wrap.classList.remove('dragging');
+  });
+  wrap.addEventListener('mousemove', e => {
+    if (!down) return;
+    e.preventDefault();
+    wrap.scrollLeft = scrollStart - (e.clientX - startX);
+  });
+
+  /* Touch support */
+  let touchStartX = 0, touchScrollStart = 0;
+  wrap.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+    touchScrollStart = wrap.scrollLeft;
+  }, { passive: true });
+  wrap.addEventListener('touchmove', e => {
+    wrap.scrollLeft = touchScrollStart - (e.touches[0].clientX - touchStartX);
+  }, { passive: true });
+
+  /* Hide hint once user has scrolled */
+  wrap.addEventListener('scroll', () => {
+    const hint = document.getElementById('proc-hint');
+    if (hint && wrap.scrollLeft > 40) hint.classList.add('hidden');
+  }, { passive: true });
+}
+
+function resetProcessHint() {
+  const hint = document.getElementById('proc-hint');
+  const wrap = document.getElementById('proc-scroll');
+  if (hint) hint.classList.remove('hidden');
+  if (wrap) wrap.scrollLeft = 0;
+}
+
+/* ══════════════════════════════════════
+   FORM
+══════════════════════════════════════ */
+function initForm() {
+  const form = document.getElementById('contact-form');
+  const sb   = document.getElementById('form-status');
+  const btn  = document.getElementById('submit-btn');
+  const lbl  = document.getElementById('submit-label');
+  if (!form) return;
+
+  const RULES = {
+    name:    { required: true, minLength: 2,  label: 'Name' },
+    email:   { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, label: 'Email' },
+    message: { required: true, minLength: 10, label: 'Message' },
+  };
+
+  function validate(field) {
+    const r = RULES[field.name];
+    const v = field.value.trim();
+    if (!r) return '';
+    if (r.required  && !v)               return `${r.label} is required.`;
+    if (r.minLength && v.length < r.minLength) return `${r.label} must be at least ${r.minLength} characters.`;
+    if (r.pattern   && !r.pattern.test(v))    return `Please enter a valid ${r.label.toLowerCase()}.`;
+    return '';
+  }
+
+  function setErr(name, msg) {
+    const field = form.elements[name];
+    const span  = form.querySelector(`[data-for="${name}"]`);
+    if (!field || !span) return;
+    if (msg) {
+      field.classList.add('invalid');
+      span.textContent = msg;
+      span.classList.add('show');
+    } else {
+      field.classList.remove('invalid');
+      span.textContent = '';
+      span.classList.remove('show');
+    }
+  }
+
+  function validateAll() {
+    let ok = true;
+    Object.keys(RULES).forEach(name => {
+      const err = validate(form.elements[name]);
+      setErr(name, err);
+      if (err) ok = false;
+    });
+    return ok;
+  }
+
+  /* Inline validation */
+  Object.keys(RULES).forEach(name => {
+    const f = form.elements[name];
+    if (!f) return;
+    f.addEventListener('blur',  () => setErr(name, validate(f)));
+    f.addEventListener('input', () => { if (f.classList.contains('invalid')) setErr(name, validate(f)); });
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+
+    /* Hide status */
+    if (sb) { sb.style.display = 'none'; sb.textContent = ''; }
+    if (!validateAll()) return;
+
+    const payload = {
+      name:    form.elements.name.value.trim(),
+      email:   form.elements.email.value.trim(),
+      service: form.elements.service?.value || '',
+      budget:  form.elements.budget?.value  || '',
+      message: form.elements.message.value.trim(),
+    };
+
+    if (btn) btn.disabled = true;
+    if (lbl) lbl.textContent = 'Sending...';
+
+    try {
+      const ENDPOINT = '/api/contact'; /* ← replace with your Formspree URL */
+      const res = await fetch(ENDPOINT, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body:    JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(res.status);
+
+      if (sb) {
+        sb.textContent  = "Message sent — we'll be in touch within 24 hours.";
+        sb.className    = 'form-status success';
+        sb.style.display = 'block';
+      }
+      form.reset();
+
+    } catch {
+      if (sb) {
+        sb.textContent  = 'Something went wrong. Email us at hello@mal-x.com';
+        sb.className    = 'form-status error';
+        sb.style.display = 'block';
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+      if (lbl) lbl.textContent = 'Send message';
+    }
+  });
+}
+
+/* Delay form init until contact view could be visible */
+setTimeout(initForm, 400);
 
 })();
